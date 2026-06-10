@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 
 project(HikanyanGameCore VERSION 0.1.0 LANGUAGES CXX)
 
@@ -21,7 +21,7 @@ target_include_directories(hikanyan_game_core
 )
 
 if(MSVC)
-    target_compile_options(hikanyan_game_core PRIVATE /W4 /permissive-)
+    target_compile_options(hikanyan_game_core PUBLIC /utf-8 PRIVATE /W4 /permissive-)
 else()
     target_compile_options(hikanyan_game_core PRIVATE -Wall -Wextra -Wpedantic)
 endif()

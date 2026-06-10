@@ -9,3 +9,5 @@ Testing/
 *.obj
 *.o
 *.exe
+.idea/
+build-*/
