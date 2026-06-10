@@ -16,18 +16,23 @@
 
 namespace hikanyan {
 
+/// component を所有し、lifecycle をまとめて実行する entity です。
+/// 生成時に Transform を自動追加し、同じ型の component は 1 つだけ保持します。
 class GameObject : public Object {
 public:
     GameObject();
     explicit GameObject(std::string name);
     ~GameObject() override = default;
 
+    /// scene update の対象かを返します。
     [[nodiscard]] bool active() const noexcept { return active_; }
     void set_active(bool active) noexcept { active_ = active; }
 
+    /// gameplay 側で分類に使う任意の tag です。
     [[nodiscard]] const std::string& tag() const noexcept { return tag_; }
     void set_tag(std::string tag) { tag_ = std::move(tag); }
 
+    /// 指定した型の component を取得します。存在しない場合は nullptr を返します。
     template <typename T>
     [[nodiscard]] T* get_component() const {
         const auto it = components_.find(std::type_index(typeid(T)));
@@ -37,6 +42,7 @@ public:
         return dynamic_cast<T*>(it->second.get());
     }
 
+    /// component を追加し、owner をこの GameObject に設定します。
     template <typename T, typename... Args>
     T& add_component(Args&&... args) {
         static_assert(std::is_base_of_v<Component, T>, "T must derive from Component");
@@ -53,13 +59,16 @@ public:
         return reference;
     }
 
+    /// 指定した型の component を削除します。存在しない場合は何もしません。
     template <typename T>
     void remove_component() {
         components_.erase(std::type_index(typeid(T)));
     }
 
+    /// 必須 component として Transform を取得します。
     [[nodiscard]] Transform& transform();
     [[nodiscard]] const Transform& transform() const;
+    /// 必須 component として BoxCollider2D を取得します。
     [[nodiscard]] BoxCollider2D& collider();
     [[nodiscard]] const BoxCollider2D& collider() const;
 

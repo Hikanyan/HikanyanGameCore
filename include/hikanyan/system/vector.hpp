@@ -4,6 +4,8 @@
 
 namespace hikanyan {
 
+/// 2D 座標や速度を扱う small vector です。
+/// engine 依存の math type を避けるため、必要最小限の演算だけを持ちます。
 struct Vector2 {
     float x{0.0f};
     float y{0.0f};
@@ -21,9 +23,11 @@ struct Vector2 {
     constexpr Vector2& operator*=(float scalar) { x *= scalar; y *= scalar; return *this; }
     constexpr Vector2& operator/=(float scalar) { x /= scalar; y /= scalar; return *this; }
 
+    /// vector の長さを返します。
     [[nodiscard]] float magnitude() const { return std::sqrt(x * x + y * y); }
 };
 
+/// 3D 座標や Transform の値を扱う small vector です。
 struct Vector3 {
     float x{0.0f};
     float y{0.0f};
@@ -42,6 +46,7 @@ struct Vector3 {
     constexpr Vector3& operator*=(float scalar) { x *= scalar; y *= scalar; z *= scalar; return *this; }
     constexpr Vector3& operator/=(float scalar) { x /= scalar; y /= scalar; z /= scalar; return *this; }
 
+    /// vector の長さを返します。
     [[nodiscard]] float magnitude() const { return std::sqrt(x * x + y * y + z * z); }
 };
 
